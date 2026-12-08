@@ -1,0 +1,306 @@
+[
+  {
+    "task": "classification",
+    "text": "My card was charged twice and nobody replies!",
+    "opts": {
+      "labels": [
+        "billing",
+        "technical",
+        "praise",
+        "other"
+      ]
+    },
+    "expected": "billing"
+  },
+  {
+    "task": "classification",
+    "text": "The app crashes every time I open the settings page.",
+    "opts": {
+      "labels": [
+        "billing",
+        "technical",
+        "praise",
+        "other"
+      ]
+    },
+    "expected": "technical"
+  },
+  {
+    "task": "classification",
+    "text": "Honestly the best support experience I've had, thank you Priya!",
+    "opts": {
+      "labels": [
+        "billing",
+        "technical",
+        "praise",
+        "other"
+      ]
+    },
+    "expected": "praise"
+  },
+  {
+    "task": "classification",
+    "text": "Do you have an office in Berlin?",
+    "opts": {
+      "labels": [
+        "billing",
+        "technical",
+        "praise",
+        "other"
+      ]
+    },
+    "expected": "other"
+  },
+  {
+    "task": "classification",
+    "text": "Oh great, another update that deletes my saved drafts. Fantastic work.",
+    "opts": {
+      "labels": [
+        "positive",
+        "negative",
+        "neutral"
+      ]
+    },
+    "expected": "negative"
+  },
+  {
+    "task": "classification",
+    "text": "The package arrived on Tuesday.",
+    "opts": {
+      "labels": [
+        "positive",
+        "negative",
+        "neutral"
+      ]
+    },
+    "expected": "neutral"
+  },
+  {
+    "task": "extraction",
+    "text": "Invoice #4471 from Acme Ltd, due 12 March 2026, total $1,250.",
+    "opts": {
+      "fields": [
+        "invoice_number",
+        "vendor",
+        "due_date",
+        "total"
+      ]
+    },
+    "expected": {
+      "invoice_number": "4471",
+      "vendor": "Acme Ltd",
+      "due_date": "12 March 2026",
+      "total": "$1,250"
+    }
+  },
+  {
+    "task": "extraction",
+    "text": "Hi, I'm Rahul Mehta. Please book me a flight from Delhi to Bengaluru on 5 May 2026.",
+    "opts": {
+      "fields": [
+        "name",
+        "origin",
+        "destination",
+        "date"
+      ]
+    },
+    "expected": {
+      "name": "Rahul Mehta",
+      "origin": "Delhi",
+      "destination": "Bengaluru",
+      "date": "5 May 2026"
+    }
+  },
+  {
+    "task": "extraction",
+    "text": "Dr. Sara Lopez joined Northwind Labs as Chief Scientist in January 2024.",
+    "opts": {
+      "fields": [
+        "company",
+        "role",
+        "start_date"
+      ]
+    },
+    "expected": {
+      "company": "Northwind Labs",
+      "role": "Chief Scientist",
+      "start_date": "January 2024"
+    }
+  },
+  {
+    "task": "extraction",
+    "text": "Order 9921 shipped to Mumbai on 3 June.",
+    "opts": {
+      "fields": [
+        "order_id",
+        "city",
+        "carrier",
+        "ship_date"
+      ]
+    },
+    "expected": {
+      "order_id": "9921",
+      "city": "Mumbai",
+      "carrier": null,
+      "ship_date": "3 June"
+    }
+  },
+  {
+    "task": "extraction",
+    "text": "Meeting with Anika Rao at 3 PM on Friday in Room B12.",
+    "opts": {
+      "fields": [
+        "person",
+        "time",
+        "day",
+        "room"
+      ]
+    },
+    "expected": {
+      "person": "Anika Rao",
+      "time": "3 PM",
+      "day": "Friday",
+      "room": "B12"
+    }
+  },
+  {
+    "task": "extraction",
+    "text": "Receipt: 2 x Coffee @ 3.50 = 7.00, 1 x Muffin @ 4.25 = 4.25. Total paid 11.25 USD by card ending 4432.",
+    "opts": {
+      "fields": [
+        "total",
+        "currency",
+        "card_last4"
+      ]
+    },
+    "expected": {
+      "total": "11.25",
+      "currency": "USD",
+      "card_last4": "4432"
+    }
+  },
+  {
+    "task": "summarisation",
+    "text": "Photosynthesis is the process by which green plants convert light energy into chemical energy. It takes place mainly in the chloroplasts, where chlorophyll absorbs sunlight. Plants use carbon dioxide and water to produce glucose and release oxygen as a by-product. This process is the foundation of most food chains on Earth.",
+    "opts": {
+      "n": 2
+    },
+    "expected_contains": [
+      "photosynthesis",
+      "light"
+    ]
+  },
+  {
+    "task": "summarisation",
+    "text": "From 1 July the company will move to a hybrid schedule. Employees must be in the office on Tuesdays and Thursdays, and may work remotely the other three days. Managers will approve exceptions for medical reasons. The change is intended to improve collaboration while keeping flexibility.",
+    "opts": {
+      "n": 2
+    },
+    "expected_contains": [
+      "hybrid",
+      "office"
+    ]
+  },
+  {
+    "task": "summarisation",
+    "text": "The central bank raised interest rates by 0.25 percentage points on Wednesday, the third increase this year. Officials said inflation remains above target at 4.1 percent, though it has slowed from its peak. Markets had expected the move. The governor signalled that further rises are possible if price pressures persist.",
+    "opts": {
+      "n": 2
+    },
+    "expected_contains": [
+      "rate",
+      "inflation"
+    ]
+  },
+  {
+    "task": "summarisation",
+    "text": "The team shipped version 2.0 of the mobile app on Monday. Within hours users reported login failures on Android 12 devices. Engineers traced the problem to an outdated authentication library and released a hotfix on Tuesday. A postmortem will be published next week.",
+    "opts": {
+      "n": 2
+    },
+    "expected_contains": [
+      "login"
+    ]
+  },
+  {
+    "task": "summarisation",
+    "text": "Apollo 11 landed on the Moon on 20 July 1969. Neil Armstrong and Buzz Aldrin walked on the surface while Michael Collins orbited above. They collected 21.5 kilograms of lunar material and returned safely to Earth on 24 July.",
+    "opts": {
+      "n": 3
+    },
+    "expected_contains": [
+      "apollo",
+      "moon"
+    ]
+  },
+  {
+    "task": "summarisation",
+    "text": "Python's popularity has grown steadily thanks to its readable syntax and large ecosystem. It is widely used in data science, web development and automation. Critics note that it is slower than compiled languages, but libraries written in C often close the gap.",
+    "opts": {
+      "n": 1
+    },
+    "expected_contains": [
+      "python"
+    ]
+  },
+  {
+    "task": "qa",
+    "text": "The Eiffel Tower was completed in 1889 for the World's Fair.",
+    "opts": {
+      "question": "When was the tower completed?"
+    },
+    "expected_contains": [
+      "1889"
+    ]
+  },
+  {
+    "task": "qa",
+    "text": "The library opens at 9 AM on weekdays and 10 AM on Saturdays. It is closed on Sundays.",
+    "opts": {
+      "question": "What time does it open on Saturday?"
+    },
+    "expected_contains": [
+      "10"
+    ]
+  },
+  {
+    "task": "qa",
+    "text": "Priya joined the company in 2019 as an analyst and was promoted to team lead in 2022.",
+    "opts": {
+      "question": "When was Priya promoted?"
+    },
+    "expected_contains": [
+      "2022"
+    ]
+  },
+  {
+    "task": "qa",
+    "text": "The Eiffel Tower was completed in 1889 for the World's Fair.",
+    "opts": {
+      "question": "Who designed the Statue of Liberty?"
+    },
+    "expected_not_found": true
+  },
+  {
+    "task": "qa",
+    "text": "The warranty covers manufacturing defects for 24 months from purchase but excludes accidental damage.",
+    "opts": {
+      "question": "Does the warranty cover accidental damage?"
+    },
+    "expected_any": [
+      "no",
+      "not",
+      "exclude"
+    ]
+  },
+  {
+    "task": "qa",
+    "text": "Ravi is older than Meera. Meera is older than Tarun.",
+    "opts": {
+      "question": "Who is the youngest?"
+    },
+    "expected_contains": [
+      "tarun"
+    ]
+  }
+]

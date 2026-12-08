@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+*.db
+.pytest_cache/
+eval/results.json
+eval/threshold_sweep.csv
